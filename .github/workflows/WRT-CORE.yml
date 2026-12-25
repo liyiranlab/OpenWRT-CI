@@ -190,6 +190,7 @@ jobs:
 
           $GITHUB_WORKSPACE/Scripts/Settings.sh
           $GITHUB_WORKSPACE/.github/scripts/prepare-build-host.sh
+          $GITHUB_WORKSPACE/Scripts/diy.sh
 
           make defconfig -j$(nproc) && make clean -j$(nproc)
 
