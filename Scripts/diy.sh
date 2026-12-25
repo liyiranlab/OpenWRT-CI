@@ -208,6 +208,7 @@ provided_config_lines=(
  	#"CONFIG_PACKAGE_luci-app-argon-config=n"
  	#"CONFIG_PACKAGE_luci-i18n-argon-config-zh-cn=n"	
   	#"CONFIG_PACKAGE_luci-theme-argon=n"
+	"CONFIG_PACKAGE_luci-app-diskmanager=n"
 	"CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Haproxy=n"
 	"CONFIG_PACKAGE_luci-app-passwall_INCLUDE_Hysteria=n"
 	"CONFIG_PACKAGE_luci-app-passwall_INCLUDE_NaiveProxy=n"
