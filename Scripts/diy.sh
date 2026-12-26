@@ -111,37 +111,13 @@ UPDATE_PACKAGE	"taskd luci-lib-xterm luci-lib-taskd luci-app-store quickstart lu
  #sed -i "s/192\.168\.[0-9]*\.[0-9]*/$WRT_IP/g" $(find ./feeds/luci/modules/luci-mod-system/ -type f -name "flash.js")
 #添加编译日期标识
  #sed -i "s/(\(luciversion || ''\))/(\1) + (' \/ $WRT_MARK-$WRT_DATE')/g" $(find ./feeds/luci/modules/luci-mod-status/ -type f -name "10_system.js")
-
-# ---------- 1. 修改 set-wireless.sh（可能多个） ----------
-WIFI_SH=$(find ./target/linux/{mediatek/filogic,qualcommax}/base-files/etc/uci-defaults/ \
-          -type f -name "*set-wireless.sh" 2>/dev/null)
-
-for f in $WIFI_SH; do
-    [ -f "$f" ] || continue
-    sed -i \
-        -e "s/BASE_SSID='.*'/BASE_SSID='$WRT_SSID'/g" \
-        -e "s/BASE_WORD='.*'/BASE_WORD='$WRT_WORD'/g" \
-        "$f"
-done
-
-# ---------- 2. 修改 router-tool 配置（保留原逻辑） ----------
+ 
 ROUTER_TOOL="./package/emortal/luci-app-router-tool/root/etc/config/router-tool"
 if [ -f "$ROUTER_TOOL" ]; then
-    sed -i \
-        -e "s/ssid '.*'/ssid '$WRT_SSID'/g" \
-        -e "s/key '.*'/key '$WRT_WORD'/g" \
-        "$ROUTER_TOOL"
-fi
-
-# ---------- 3. 修改 mac80211.uc（含地区、加密） ----------
-WIFI_UC="./package/network/config/wifi-scripts/files/lib/wifi/mac80211.uc"
-if [ -f "$WIFI_UC" ]; then
-    sed -i \
-        -e "s/ssid='.*'/ssid='$WRT_SSID'/g" \
-        -e "s/key='.*'/key='$WRT_WORD'/g" \
-        -e "s/country='.*'/country='CN'/g" \
-        -e "s/encryption='.*'/encryption='psk2+ccmp'/g" \
-        "$WIFI_UC"
+    # 确保无线默认配置节存在并设置 SSID
+    # 这里使用更简单的方式，直接替换 ssid 选项行，但前提是文件格式匹配
+    sed -i "s/\(option ssid\).*/\1 '$WRT_SSID'/g" "$ROUTER_TOOL"
+    sed -i "s/\(option key\).*/\1 '$WRT_WORD'/g" "$ROUTER_TOOL"
 fi
 
 CFG_FILE="./package/base-files/files/bin/config_generate"
