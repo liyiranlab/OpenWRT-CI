@@ -400,6 +400,14 @@ if [[ $WRT_CONFIG == *"NMODEM"* ]]; then
     )
 fi
 
+if [[ $WRT_CONFIG == *"AN7583"* ]]; then
+    provided_config_lines+=(
+		"CONFIG_PACKAGE_socat=y"
+        "CONFIG_PACKAGE_luci-app-netdata=n"
+        "CONFIG_PACKAGE_coreutils-timeout=n"
+    )
+fi
+
 if [[ $WRT_CONFIG == *"NAND"* ]]; then
     provided_config_lines+=(
 		"CONFIG_PACKAGE_htop=y"
